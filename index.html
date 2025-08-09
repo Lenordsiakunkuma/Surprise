@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love - Mirriam Mubita</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientBG 18s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Gift Box Container */
+        .gift-container {
+            position: relative;
+            z-index: 100;
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .gift-container:hover {
+            transform: scale(1.05);
+        }
+        
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .gift-top {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #d81b60, #ff3366);
+            transform: translateZ(100px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .gift-bottom {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #b80f4d, #e91e63);
+            transform: translateZ(-100px) rotateX(180deg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+        
+        .gift-front, .gift-back, .gift-left, .gift-right {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #c2185b, #e91e63);
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gift-front { transform: rotateY(0deg) translateZ(100px); }
+        .gift-back { transform: rotateY(180deg) translateZ(100px); }
+        .gift-left { transform: rotateY(-90deg) translateZ(100px); }
+        .gift-right { transform: rotateY(90deg) translateZ(100px); }
+        
+        .gift-bow {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: #ffd700;
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        .gift-bow::before, .gift-bow::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 20px;
+            background: #ffd700;
+            border-radius: 10px;
+            top: 50%;
+        }
+        
+        .gift-bow::before {
+            left: -100px;
+            transform: translateY(-50%);
+        }
+        
+        .gift-bow::after {
+            right: -100px;
+            transform: translateY(-50%);
+        }
+        
+        .gift-text {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Card Container - initially hidden */
+        .card-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .card-container.open {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .card-heart {
+            font-size: 4rem;
+            color: #d81b60;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .card-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d81b60;
+            margin: 10px 0 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #5d2a42;
+            margin: 20px 0;
+            padding: 0 10px;
+        }
+        
+        .card-message p {
+            margin: 15px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards;
+        }
+        
+        .card-message p:nth-child(1) { animation-delay: 0.5s; }
+        .card-message p:nth-child(2) { animation-delay: 1s; }
+        .card-message p:nth-child(3) { animation-delay: 1.5s; }
+        .card-message p:nth-child(4) { animation-delay: 2s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d81b60;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 1s 2.5s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        /* Animated Elements */
+        .hearts-container, .roses-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .heart, .rose {
+            position: absolute;
+            opacity: 0;
+            z-index: 5;
+            animation: float 8s linear infinite;
+        }
+        
+        .heart {
+            color: #d81b60;
+            font-size: 2rem;
+        }
+        
+        .rose {
+            color: #ff3366;
+            font-size: 2.5rem;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .gift-box {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .gift-front, .gift-back, .gift-left, .gift-right {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .gift-top, .gift-bottom {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .card-container {
+                padding: 20px;
+                max-width: 95%;
+            }
+            
+            .card-title {
+                font-size: 3rem;
+            }
+            
+            .card-message {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .gift-box {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .gift-front, .gift-back, .gift-left, .gift-right {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .gift-top, .gift-bottom {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .gift-text {
+                font-size: 1.5rem;
+            }
+            
+            .card-title {
+                font-size: 2.5rem;
+            }
+            
+            .card-message {
+                font-size: 1rem;
+            }
+        }
+        
+        .instruction {
+            position: absolute;
+            bottom: 30px;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            width: 100%;
+            opacity: 0.8;
+            animation: blink 2s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="gift-container" id="giftContainer">
+        <div class="gift-box">
+            <div class="gift-top">
+                <div class="gift-text">FOR YOU</div>
+            </div>
+            <div class="gift-bottom"></div>
+            <div class="gift-front"></div>
+            <div class="gift-back"></div>
+            <div class="gift-left"></div>
+            <div class="gift-right"></div>
+            <div class="gift-bow"></div>
+        </div>
+    </div>
+    
+    <div class="card-container" id="cardContainer">
+        <div class="card-heart">❤️</div>
+        <h1 class="card-title">Mirriam Mubita</h1>
+        <div class="card-message">
+            <p>Good morning, Bubu ! 🌹</p>
+            <p>As you wake to this new day, I want you to know how incredibly special you are to me.</p>
+            <p>Every moment with you is a treasure, and I'm so grateful for the light you bring into my life.</p>
+            <p>May your day be as beautiful and radiant as you are!</p>
+        </div>
+        <div class="card-signature">With all my love ❤️</div>
+    </div>
+    
+    <div class="hearts-container" id="hearts"></div>
+    <div class="roses-container" id="roses"></div>
+    
+    <div class="instruction">Tap on the gift box to open your surprise</div>
+
+    <script>
+        // Create animated elements
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartCount = 30;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.classList.add('heart');
+                
+                const left = Math.random() * 100;
+                heart.style.left = `${left}vw`;
+                
+                const delay = Math.random() * 15;
+                heart.style.animationDelay = `${delay}s`;
+                
+                const size = 1 + Math.random() * 1.5;
+                heart.style.fontSize = `${size}rem`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        function createRoses() {
+            const rosesContainer = document.getElementById('roses');
+            const roseCount = 20;
+            
+            for (let i = 0; i < roseCount; i++) {
+                const rose = document.createElement('div');
+                rose.innerHTML = '🌹';
+                rose.classList.add('rose');
+                
+                const left = Math.random() * 100;
+                rose.style.left = `${left}vw`;
+                
+                const delay = Math.random() * 20;
+                rose.style.animationDelay = `${delay}s`;
+                
+                const size = 1.5 + Math.random() * 2;
+                rose.style.fontSize = `${size}rem`;
+                
+                rosesContainer.appendChild(rose);
+            }
+        }
+        
+        // Gift box interaction
+        const giftContainer = document.getElementById('giftContainer');
+        const cardContainer = document.getElementById('cardContainer');
+        
+        giftContainer.addEventListener('click', function() {
+            // Animate gift box opening
+            this.style.transform = 'scale(1.2) rotateX(180deg) rotateY(180deg)';
+            this.style.opacity = '0';
+            
+            // Show card after delay
+            setTimeout(() => {
+                this.style.display = 'none';
+                cardContainer.classList.add('open');
+                
+                // Create animated elements only after opening to save resources
+                createHearts();
+                createRoses();
+            }, 1000);
+        });
+        
+        // Add tap animation to gift box on mobile
+        giftContainer.addEventListener('touchstart', function() {
+            this.style.transform = 'scale(0.95)';
+        });
+        
+        giftContainer.addEventListener('touchend', function() {
+            this.style.transform = 'scale(1)';
+        });
+    </script>
+</body>
+</html>
